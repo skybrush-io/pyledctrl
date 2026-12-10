@@ -1,7 +1,7 @@
 """Parser implementation for the LedCtrl bytecode format."""
 
 from io import BufferedReader, BytesIO
-from typing import IO, Union
+from typing import IO
 
 from pyledctrl.compiler.ast import StatementSequence
 from pyledctrl.compiler.errors import BytecodeParserError, BytecodeParserEOFError
@@ -17,7 +17,7 @@ class BytecodeParser:
     human-readable "source code" of the compiled LedCtrl bytecode.
     """
 
-    def parse(self, fp: Union[bytes, IO[bytes]]):
+    def parse(self, fp: bytes | IO[bytes]):
         """Parses the given input and returns a data structure that represents
         the parsed abstract syntax tree.
 

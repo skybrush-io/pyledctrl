@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from operator import attrgetter
-from typing import Any, Optional
+from typing import Any
 
 from .ast import (
     Command,
@@ -201,7 +201,7 @@ class CommandMerger(ASTOptimiser):
 
         def _handle_set_color_command(
             self, body, index: int
-        ) -> tuple[Optional[int], Optional[list[SetColorCommand]]]:
+        ) -> tuple[int | None, list[SetColorCommand] | None]:
             original_command: SetColorCommand = body[index]
 
             assert isinstance(original_command, SetColorCommand)
@@ -232,7 +232,7 @@ class CommandMerger(ASTOptimiser):
 
         def _handle_fade_to_color_command(
             self, body, index: int
-        ) -> tuple[Optional[int], Optional[list[Command]]]:
+        ) -> tuple[int | None, list[Command] | None]:
             original_command: FadeToColorCommand = body[index]
 
             assert isinstance(original_command, FadeToColorCommand)
@@ -263,7 +263,7 @@ class CommandMerger(ASTOptimiser):
 
         def _handle_sleep_command(
             self, body, index: int
-        ) -> tuple[Optional[int], Optional[list[SleepCommand]]]:
+        ) -> tuple[int | None, list[SleepCommand] | None]:
             original_command: SleepCommand = body[index]
 
             assert isinstance(original_command, SleepCommand)

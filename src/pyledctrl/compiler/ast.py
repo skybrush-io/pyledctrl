@@ -81,7 +81,6 @@ from io import BufferedReader
 from struct import Struct
 from typing import (
     Any,
-    Callable,
     ClassVar,
     IO,
     Generic,
@@ -89,6 +88,7 @@ from typing import (
     TypeVar,
     Union,
 )
+from collections.abc import Callable
 from collections.abc import Iterable, Generator, Sequence
 from warnings import warn
 
@@ -254,8 +254,8 @@ class _NodeMeta(type):
     def _create_init_method(
         cls,
         parents,
-        fields: Optional[Sequence[str]],
-        defaults: Optional[dict[str, Any]],
+        fields: Sequence[str] | None,
+        defaults: dict[str, Any] | None,
     ) -> Callable[..., None]:
         if fields is None:
             # Class should be abstract
@@ -1033,7 +1033,7 @@ class SetColorCommand(Command):
     color: RGBColor
     duration: Duration
 
-    def __init__(self, color: RGBColor, duration: Union[int, Duration]):
+    def __init__(self, color: RGBColor, duration: int | Duration):
         assert isinstance(color, RGBColor)
         assert isinstance(duration, Duration)
         self._color = color
@@ -1439,7 +1439,7 @@ class NodeTransformer(NodeVisitor[Optional[Node]]):
         super().__init__()
         self.changed = False
 
-    def generic_visit(self, node: Node) -> Optional[Node]:
+    def generic_visit(self, node: Node) -> Node | None:
         """This visitor method is called for nodes for which no specific
         visitor method of the form ``self.visit_{classname}`` exists in this
         class. The default implementation of this method simply calls
@@ -1460,7 +1460,7 @@ class NodeTransformer(NodeVisitor[Optional[Node]]):
             except StopIteration:
                 return node
 
-    def visit(self, node: Node) -> Optional[Node]:
+    def visit(self, node: Node) -> Node | None:
         self.changed = False
         return super().visit(node)
 
@@ -1474,7 +1474,7 @@ iter_child_nodes = Node.iter_child_nodes
 # Helper functions for parsing
 
 
-def _parse_statement_from_bytecode(data: BufferedReader) -> Optional[Statement]:
+def _parse_statement_from_bytecode(data: BufferedReader) -> Statement | None:
     """Parses a Statement object from its bytecode representation.
 
     Parameters:

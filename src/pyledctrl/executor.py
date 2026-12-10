@@ -4,7 +4,7 @@ from decimal import Decimal, ROUND_DOWN, ROUND_UP
 from itertools import chain, count, groupby
 from numbers import Number
 from operator import attrgetter
-from typing import ClassVar, NamedTuple, Optional, TypeVar, Union
+from typing import ClassVar, NamedTuple, TypeVar
 from collections.abc import Iterable
 
 from .compiler.ast import (
@@ -101,7 +101,7 @@ class ExecutorState:
     """Mutable state of an executor object."""
 
     def __init__(
-        self, timestamp: float = 0, color: Optional[Color] = None, is_fade: bool = False
+        self, timestamp: float = 0, color: Color | None = None, is_fade: bool = False
     ):
         """Constructor.
 
@@ -113,7 +113,7 @@ class ExecutorState:
         self.color = Color.black() if color is None else color
         self.is_fade = is_fade
 
-    def advance_time_by(self, duration: Union[Duration, Decimal, float]):
+    def advance_time_by(self, duration: Duration | Decimal | float):
         """Increases the timestamp of the state with the given duration.
 
         Parameters:
@@ -336,7 +336,7 @@ def unroll(
 
 
 def _unroll(
-    events: Iterable[ExecutorState], fps: Union[Decimal, float]
+    events: Iterable[ExecutorState], fps: Decimal | float
 ) -> Iterable[ExecutorState]:
     start = ExecutorState()
     fps = Decimal(fps)

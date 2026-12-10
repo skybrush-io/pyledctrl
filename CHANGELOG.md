@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Minimum Python version is now 3.10.
+- Minimum Python version is now 3.11.
 
 ### Fixed
 

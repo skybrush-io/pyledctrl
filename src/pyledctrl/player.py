@@ -5,7 +5,6 @@ instant.
 
 from collections import deque
 from math import isfinite
-from typing import Optional
 from collections.abc import Iterator
 
 from .compiler import compile
@@ -41,7 +40,7 @@ class Player:
         return cls(ast=ast)
 
     @classmethod
-    def from_file(cls, filename: str, format: Optional[InputFormatLike] = None):
+    def from_file(cls, filename: str, format: InputFormatLike | None = None):
         """Creates a bytecode player object that will play the bytecode found
         in the given file.
 

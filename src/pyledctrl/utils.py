@@ -3,7 +3,8 @@
 import sys
 
 from itertools import tee
-from typing import cast, Callable, Tuple, TypeVar, overload
+from typing import cast, Tuple, TypeVar, overload
+from collections.abc import Callable
 from collections.abc import Iterable
 
 

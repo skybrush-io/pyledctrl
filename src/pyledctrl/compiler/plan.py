@@ -5,12 +5,11 @@ from contextlib import AbstractContextManager
 from functools import partial
 from typing import (
     Any,
-    Callable,
     DefaultDict,
-    Optional,
     TypeVar,
     overload,
 )
+from collections.abc import Callable
 from collections.abc import Iterable
 
 from .stages import CompilationStage, CompilationStageExecutionEnvironment
@@ -73,9 +72,9 @@ class Plan:
 
     def execute(
         self,
-        environment: Optional[CompilationStageExecutionEnvironment] = None,
+        environment: CompilationStageExecutionEnvironment | None = None,
         *,
-        description: Optional[str] = None,
+        description: str | None = None,
         force: bool = False,
         progress: bool = False,
         verbose: bool = False,
@@ -176,8 +175,8 @@ class Plan:
         self,
         step: CompilationStage,
         *,
-        before: Optional[CompilationStage] = None,
-        after: Optional[CompilationStage] = None,
+        before: CompilationStage | None = None,
+        after: CompilationStage | None = None,
     ) -> "Continuation":
         """Inserts the given step before or after some other step that is
         already part of the compilation plan.
@@ -200,7 +199,7 @@ class Plan:
         self._steps.insert(index, step)
         return Continuation(self, step)
 
-    def iter_steps(self, cls: Optional[type] = None) -> Iterable[CompilationStage]:
+    def iter_steps(self, cls: type | None = None) -> Iterable[CompilationStage]:
         """Iterates over the steps of this compilation plan.
 
         Parameters:

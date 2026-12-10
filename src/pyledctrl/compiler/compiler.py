@@ -5,7 +5,7 @@ from input files in various formats.
 import os
 
 from pathlib import Path
-from typing import Any, Optional, Union
+from typing import Any
 from collections.abc import Sequence
 
 from .ast import Node
@@ -87,10 +87,10 @@ class BytecodeCompiler:
     def compile(
         self,
         input: Any,
-        output_file: Optional[Union[str, Path]] = None,
+        output_file: str | Path | None = None,
         *,
-        input_format: Optional[InputFormatLike] = None,
-        output_format: Optional[OutputFormatLike] = None,
+        input_format: InputFormatLike | None = None,
+        output_format: OutputFormatLike | None = None,
     ) -> tuple[Any]:
         """Runs the compiler.
 
@@ -197,7 +197,7 @@ class BytecodeCompiler:
     def _collect_stages(
         self,
         plan: Plan,
-        input_data: Union[bytes, Node],
+        input_data: bytes | Node,
         input_format: InputFormat,
         output_format: OutputFormat,
     ) -> None:
@@ -280,10 +280,10 @@ class BytecodeCompiler:
 
 def compile(
     input: Any,
-    output_file: Optional[str] = None,
+    output_file: str | None = None,
     *,
-    input_format: Optional[InputFormatLike] = None,
-    output_format: Optional[OutputFormatLike] = None,
+    input_format: InputFormatLike | None = None,
+    output_format: OutputFormatLike | None = None,
     **kwds,
 ):
     """Runs the compiler.

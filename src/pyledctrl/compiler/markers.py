@@ -1,5 +1,3 @@
-from typing import Optional, Union
-
 from pyledctrl.compiler.errors import MarkerNotResolvableError
 
 from .ast import JumpCommand, Node
@@ -12,7 +10,7 @@ class Marker:
     """Superclass for marker objects placed in the bytecode stream that are
     resolved to actual bytecode in a later compilation stage."""
 
-    def to_ast_node(self) -> Optional[Node]:
+    def to_ast_node(self) -> Node | None:
         """Returns the abstract syntax tree node that should replace the marker
         in the abstract syntax tree.
 
@@ -47,10 +45,10 @@ class JumpMarker(Marker):
     destination: str
     """The destination of the jump instruction."""
 
-    destination_marker: Optional[Marker]
+    destination_marker: Marker | None
     """The marker corresponding to the jump instruction, if known."""
 
-    address: Optional[int]
+    address: int | None
     """The integer bytecode address corresponding to the jump instruction,
     if known.
     """
@@ -68,7 +66,7 @@ class JumpMarker(Marker):
         assert self.destination_marker is None
         self.destination_marker = marker
 
-    def resolve_to(self, address_or_marker: Union[int, Marker]) -> None:
+    def resolve_to(self, address_or_marker: int | Marker) -> None:
         if isinstance(address_or_marker, int):
             self._resolve_to_address(address_or_marker)
         else:

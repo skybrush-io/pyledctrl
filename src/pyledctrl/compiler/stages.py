@@ -3,7 +3,7 @@
 import os
 
 from abc import ABC, abstractmethod, abstractproperty
-from typing import Generic, Optional, TypeVar, Union
+from typing import Generic, TypeVar, Union
 
 from pyledctrl.compiler.optimisation import ASTOptimiser
 
@@ -290,7 +290,7 @@ class RawBytesToASTObjectCompilationStage(ObjectToObjectCompilationStage[bytes, 
     label = "reading..."
 
     _input: bytes
-    _output: Optional[Node]
+    _output: Node | None
 
     def __init__(self, input: bytes):
         """Constructor.
@@ -415,10 +415,10 @@ class ASTObjectToRawBytesCompilationStage(ObjectToObjectCompilationStage[Node, b
 
     label = "writing..."
 
-    _input: Union[Node, ObjectTargetMixin[Node]]
-    _output: Optional[bytes]
+    _input: Node | ObjectTargetMixin[Node]
+    _output: bytes | None
 
-    def __init__(self, input: Union[Node, ObjectTargetMixin[Node]]):
+    def __init__(self, input: Node | ObjectTargetMixin[Node]):
         """Constructor.
 
         Parameters:

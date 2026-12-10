@@ -1,18 +1,19 @@
 """Utility objects and functions for the compiler."""
 
 from time import time
-from typing import Any, Callable, Generic, Optional, TypeVar, Union, overload
+from typing import Any, Generic, TypeVar, overload
+from collections.abc import Callable
 
 
 T = TypeVar("T")
 
 
 @overload
-def get_timestamp_of(obj: Any) -> Optional[float]: ...
+def get_timestamp_of(obj: Any) -> float | None: ...
 
 
 @overload
-def get_timestamp_of(obj: Any, default_value: T = None) -> Union[float, T]: ...
+def get_timestamp_of(obj: Any, default_value: T = None) -> float | T: ...
 
 
 def get_timestamp_of(obj, default_value=None):
@@ -52,7 +53,7 @@ class TimestampWrapper(Generic[T]):
     """The timestamp associated to the object."""
 
     @classmethod
-    def wrap(cls, wrapped: T, timestamp: Union[float, Callable[[], float]] = time):
+    def wrap(cls, wrapped: T, timestamp: float | Callable[[], float] = time):
         """Creates a new timestamped wrapper for the given wrapped object.
 
         Parameters:

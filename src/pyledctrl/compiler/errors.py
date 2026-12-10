@@ -1,6 +1,6 @@
 """Exceptions thrown by the bytecode compiler."""
 
-from typing import Any, Optional
+from typing import Any
 
 
 class CompilerError(RuntimeError):
@@ -15,10 +15,10 @@ class UnsupportedInputFormatError(RuntimeError):
 
     def __init__(
         self,
-        message: Optional[str] = None,
+        message: str | None = None,
         *,
-        format: Optional[str] = None,
-        filename: Optional[str] = None,
+        format: str | None = None,
+        filename: str | None = None,
     ):
         self.format = format
         self.filename = filename
@@ -38,7 +38,7 @@ class InvalidColorError(RuntimeError):
     """Exception thrown when the input file contains an invalid or unknown
     color specification."""
 
-    def __init__(self, color: Any, message: Optional[str] = None):
+    def __init__(self, color: Any, message: str | None = None):
         self.color = color
         message = message or f"Invalid color in input: {color!r}"
         super().__init__(message)
@@ -47,7 +47,7 @@ class InvalidColorError(RuntimeError):
 class InvalidDurationError(RuntimeError):
     """Exception thrown when the input file contains an invalid duration."""
 
-    def __init__(self, duration: Any, message: Optional[str] = None):
+    def __init__(self, duration: Any, message: str | None = None):
         self.duration = duration
         message = message or f"Invalid duration in input: {duration!r}"
         super().__init__(message)
@@ -106,7 +106,7 @@ class BytecodeParserEOFError(BytecodeParserError):
     and the end of the stream has been reached.
     """
 
-    def __init__(self, cls, message: Optional[str] = None):
+    def __init__(self, cls, message: str | None = None):
         """Constructor.
 
         Parameters:
