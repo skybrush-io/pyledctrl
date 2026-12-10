@@ -8,7 +8,7 @@ user can use in a LED control file.
 
 from contextlib import contextmanager
 from functools import wraps
-from typing import Any, Dict, List, Type
+from typing import Any
 
 from pyledctrl.utils import ensure_tuple
 
@@ -31,13 +31,11 @@ def _flatten_bytes(iterable):
 def _flatten_bytes_helper(iterable):
     for item in iterable:
         if isinstance(item, bytes):
-            for char in item:
-                yield char
+            yield from item
         elif isinstance(item, Marker):
             yield item
         else:
-            for sub_item in _flatten_bytes_helper(item):
-                yield sub_item
+            yield from _flatten_bytes_helper(item)
 
 
 class ExecutionContext:
@@ -50,7 +48,7 @@ class ExecutionContext:
     """
 
     _ast: StatementSequence
-    _ast_stack: List[StatementSequence]
+    _ast_stack: list[StatementSequence]
 
     def __init__(self):
         """Constuctor."""
@@ -90,7 +88,7 @@ class ExecutionContext:
                 global_vars["end"]()
         self._postprocess_syntax_tree()
 
-    def get_globals(self) -> Dict[str, Any]:
+    def get_globals(self) -> dict[str, Any]:
         """Returns a dictionary containing the global variables to be made
         available in the executed file.
         """
@@ -105,9 +103,9 @@ class ExecutionContext:
         self._labels = {}
         self._globals = None
 
-    def _construct_globals(self) -> Dict[str, Any]:
+    def _construct_globals(self) -> dict[str, Any]:
         wrapper_for = self._create_bytecode_func_wrapper
-        result: Dict[str, Any] = {
+        result: dict[str, Any] = {
             "comment": wrapper_for(bytecode.comment),
             "end": wrapper_for(bytecode.end),
             "fade_to_black": wrapper_for(bytecode.fade_to_black),
@@ -199,7 +197,7 @@ class ExecutionContext:
 
     @staticmethod
     def _resolve_markers(
-        bytecode: bytearray, cls: Type[Marker] = Marker, graceful: bool = False
+        bytecode: bytearray, cls: type[Marker] = Marker, graceful: bool = False
     ):
         """Tries to resolve all markers of the given class within the abstract
         syntax tree by replacing them with the result of calling their

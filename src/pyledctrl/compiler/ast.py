@@ -83,20 +83,13 @@ from typing import (
     Any,
     Callable,
     ClassVar,
-    Dict,
-    FrozenSet,
     IO,
-    Iterable,
-    Generator,
     Generic,
     Optional,
-    List,
-    Sequence,
-    Tuple,
-    Type,
     TypeVar,
     Union,
 )
+from collections.abc import Iterable, Generator, Sequence
 from warnings import warn
 
 from pyledctrl.utils import first, to_varuint
@@ -262,7 +255,7 @@ class _NodeMeta(type):
         cls,
         parents,
         fields: Optional[Sequence[str]],
-        defaults: Optional[Dict[str, Any]],
+        defaults: Optional[dict[str, Any]],
     ) -> Callable[..., None]:
         if fields is None:
             # Class should be abstract
@@ -293,7 +286,7 @@ class _NodeMeta(type):
                     if arg_name not in fields:
                         raise TypeError(
                             "__init__() got an unexpected keyword "
-                            "argument: {0!r}".format(arg_name)
+                            "argument: {!r}".format(arg_name)
                         )
                     setattr(self, arg_name, arg)
             if defaults:
@@ -306,7 +299,7 @@ class _NodeMeta(type):
                 if not hasattr(self, arg_name):
                     raise TypeError(
                         "__init__() did not receive an initial "
-                        "value for field {0!r}".format(arg_name)
+                        "value for field {!r}".format(arg_name)
                     )
 
         return __init__
@@ -327,10 +320,9 @@ class Node(metaclass=_NodeMeta):
             if isinstance(value, Node):
                 yield value
             elif isinstance(value, NodeList):
-                for node in value:
-                    yield node
+                yield from value
 
-    def iter_fields(self) -> Iterable[Tuple[str, Any]]:
+    def iter_fields(self) -> Iterable[tuple[str, Any]]:
         """Returns an iterator that yields ``(field_name, field_value)`` pairs
         for each field of the node.
         """
@@ -361,7 +353,7 @@ class Node(metaclass=_NodeMeta):
         """
         raise NotImplementedError
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converts the node into a dictionary representation that maps the
         names of the children of the node into the corresponding values.
         Works only for concrete nodes where the ``_fields`` class variable
@@ -431,13 +423,12 @@ class Node(metaclass=_NodeMeta):
 
     def __repr__(self) -> str:
         kvpairs = [
-            "{0}={1!r}".format(arg_name, getattr(self, arg_name))
-            for arg_name in self._fields
+            f"{arg_name}={getattr(self, arg_name)!r}" for arg_name in self._fields
         ]
         return "{0.__class__.__name__}({1})".format(self, ", ".join(kvpairs))
 
 
-class NodeList(List[Node]):
+class NodeList(list[Node]):
     """Subclass of list that adds no extra functionality but allows us to
     detect objects that are meant to hold lists of AST nodes.
     """
@@ -597,7 +588,7 @@ class ChannelMask(Byte):
     enable: bool
     """Whether to enable or disable the channels in the mask."""
 
-    channels: FrozenSet[int]
+    channels: frozenset[int]
     """Indices of the channels to enable or disable."""
 
     @classmethod
@@ -737,7 +728,7 @@ class RGBColor(Node):
     _defaults = {"red": UnsignedByte, "green": UnsignedByte, "blue": UnsignedByte}
     _immutable = _fields
 
-    _instance_cache: ClassVar[Dict[Color, "RGBColor"]] = {}
+    _instance_cache: ClassVar[dict[Color, "RGBColor"]] = {}
     _struct: ClassVar[Struct] = Struct("BBB")
 
     red: UnsignedByte
@@ -797,7 +788,7 @@ class RGBColor(Node):
         return self._struct.pack(self.red.value, self.green.value, self.blue.value)
 
     def to_led_source(self):
-        return "{0}, {1}, {2}".format(
+        return "{}, {}, {}".format(
             self.red.to_led_source(),
             self.green.to_led_source(),
             self.blue.to_led_source(),
@@ -808,7 +799,7 @@ class Duration(Varuint):
     """Node that represents a duration (or a timestamp)."""
 
     _fields = Varuint._fields
-    _instance_cache: ClassVar[Dict[int, "Duration"]] = {}
+    _instance_cache: ClassVar[dict[int, "Duration"]] = {}
 
     FPS: ClassVar[Decimal] = Decimal(50)
 
@@ -849,8 +840,8 @@ class Duration(Varuint):
         frame_count_as_int = int(frame_count.to_integral_exact())
         if getcontext().flags[Inexact]:
             warn(
-                "Cannot convert {0} seconds into an integer number of frames "
-                "at {1} FPS; this could be a problem in the ledctrl output".format(
+                "Cannot convert {} seconds into an integer number of frames "
+                "at {} FPS; this could be a problem in the ledctrl output".format(
                     seconds, cls.FPS
                 ),
                 stacklevel=1,
@@ -1005,7 +996,7 @@ class SleepCommand(Command):
     duration: Duration
 
     def to_led_source(self):
-        return "sleep(duration={0})".format(self.duration.to_led_source())
+        return f"sleep(duration={self.duration.to_led_source()})"
 
 
 class WaitUntilCommand(Command):
@@ -1018,7 +1009,7 @@ class WaitUntilCommand(Command):
     timestamp: Duration
 
     def to_led_source(self):
-        return "wait_until(timestamp={0})".format(self.timestamp.to_led_source())
+        return f"wait_until(timestamp={self.timestamp.to_led_source()})"
 
 
 class SetColorCommand(Command):
@@ -1044,7 +1035,7 @@ class SetColorCommand(Command):
         )
 
     def to_led_source(self):
-        return "set_color({0}, duration={1})".format(
+        return "set_color({}, duration={})".format(
             self.color.to_led_source(), self.duration.to_led_source()
         )
 
@@ -1063,7 +1054,7 @@ class SetGrayCommand(Command):
         return self.value.equals(other.value) and self.duration.equals(other.duration)
 
     def to_led_source(self):
-        return "set_gray({0}, duration={1})".format(
+        return "set_gray({}, duration={})".format(
             self.value.to_led_source(), self.duration.to_led_source()
         )
 
@@ -1081,7 +1072,7 @@ class SetBlackCommand(Command):
         return self.duration.equals(other.duration)
 
     def to_led_source(self):
-        return "set_black(duration={0})".format(self.duration.to_led_source())
+        return f"set_black(duration={self.duration.to_led_source()})"
 
 
 class SetWhiteCommand(Command):
@@ -1097,7 +1088,7 @@ class SetWhiteCommand(Command):
         return self.duration.equals(other.duration)
 
     def to_led_source(self):
-        return "set_white(duration={0})".format(self.duration.to_led_source())
+        return f"set_white(duration={self.duration.to_led_source()})"
 
 
 class FadeToColorCommand(Command):
@@ -1123,7 +1114,7 @@ class FadeToColorCommand(Command):
         )
 
     def to_led_source(self):
-        return "fade_to_color({0}, duration={1})".format(
+        return "fade_to_color({}, duration={})".format(
             self.color.to_led_source(), self.duration.to_led_source()
         )
 
@@ -1142,7 +1133,7 @@ class FadeToGrayCommand(Command):
         return self.value.equals(other.value) and self.duration.equals(other.duration)
 
     def to_led_source(self):
-        return "fade_to_gray({0}, duration={1})".format(
+        return "fade_to_gray({}, duration={})".format(
             self.value.to_led_source(), self.duration.to_led_source()
         )
 
@@ -1160,7 +1151,7 @@ class FadeToBlackCommand(Command):
         return self.duration.equals(other.duration)
 
     def to_led_source(self):
-        return "fade_to_black(duration={0})".format(self.duration.to_led_source())
+        return f"fade_to_black(duration={self.duration.to_led_source()})"
 
 
 class FadeToWhiteCommand(Command):
@@ -1176,7 +1167,7 @@ class FadeToWhiteCommand(Command):
         return self.duration.equals(other.duration)
 
     def to_led_source(self):
-        return "fade_to_white(duration={0})".format(self.duration.to_led_source())
+        return f"fade_to_white(duration={self.duration.to_led_source()})"
 
 
 class ResetTimerCommand(Command):
@@ -1254,9 +1245,9 @@ class SetPyroCommand(Command):
     def to_led_source(self):
         bits = self.mask.to_led_source()
         if self.mask.enable:
-            return "pyro_enable({0})".format(bits)
+            return f"pyro_enable({bits})"
         else:
-            return "pyro_disable({0})".format(bits)
+            return f"pyro_disable({bits})"
 
 
 class SetPyroAllCommand(Command):
@@ -1279,7 +1270,7 @@ class SetPyroAllCommand(Command):
     def to_led_source(self):
         value = self._values.to_led_source()
         if value:
-            return "pyro_set_all({0})".format(value)
+            return f"pyro_set_all({value})"
         else:
             return "pyro_clear()"
 
@@ -1356,7 +1347,7 @@ class LoopBlock(Statement):
             return body
         else:
             body = body.replace("\n", "\n    ")
-        return "with loop(iterations={0}):\n    {1}".format(self.iterations, body)
+        return f"with loop(iterations={self.iterations}):\n    {body}"
 
 
 class NodeVisitor(Generic[T]):
@@ -1367,7 +1358,7 @@ class NodeVisitor(Generic[T]):
     visitor methods.
     """
 
-    _dispatch_table: Dict[Type[Node], Callable[[Node], T]]
+    _dispatch_table: dict[type[Node], Callable[[Node], T]]
 
     def __init__(self):
         self._dispatch_table = {}
@@ -1409,7 +1400,7 @@ class NodeVisitor(Generic[T]):
         Returns:
             callable: an appropriate visitor method for the node
         """
-        method_name = "visit_{0}".format(node.__class__.__name__)
+        method_name = f"visit_{node.__class__.__name__}"
         return getattr(self, method_name, None) or self.generic_visit
 
     def _get_visitor_method(self, node: Node) -> Callable[[Node], T]:
@@ -1504,12 +1495,12 @@ def _parse_statement_from_bytecode(data: BufferedReader) -> Optional[Statement]:
             subcls = None
 
     if subcls is None:
-        raise BytecodeParserError("unknown command code: {0!r}".format(ord(code)))
+        raise BytecodeParserError(f"unknown command code: {ord(code)!r}")
 
     return _parse_node_from_bytecode_by_class(subcls, data)
 
 
-def _parse_node_from_bytecode_by_class(cls: Type[Node], data: IO[bytes]):
+def _parse_node_from_bytecode_by_class(cls: type[Node], data: IO[bytes]):
     """Parses a Node subclass from its bytecode representation, assuming that
     we know what node class we expect to see next.
 
@@ -1537,13 +1528,13 @@ def _parse_node_from_bytecode_by_class(cls: Type[Node], data: IO[bytes]):
             raise BytecodeParserEOFError(cls)
         if code != cls_code:
             raise BytecodeParserError(
-                "{0} nodes must start with {1}".format(cls.__name__, ord(cls_code))
+                f"{cls.__name__} nodes must start with {ord(cls_code)}"
             )
 
     # Consume all the fields of the node
     field_values = {}
     for field in cls._fields:
-        defaults: Dict[str, Any] = cls._defaults  # type: ignore
+        defaults: dict[str, Any] = cls._defaults  # type: ignore
         if field not in defaults:
             raise BytecodeParserError(
                 f"cannot parse {cls.__name__}, default value for {field!r} is not specified"
@@ -1554,7 +1545,7 @@ def _parse_node_from_bytecode_by_class(cls: Type[Node], data: IO[bytes]):
             field_value = _parse_node_from_bytecode_by_class(default_value, data)
         else:
             raise BytecodeParserError(
-                "cannot parse {0}.{1} of type {2!r}".format(
+                "cannot parse {}.{} of type {!r}".format(
                     cls.__name__, field, default_value
                 )
             )

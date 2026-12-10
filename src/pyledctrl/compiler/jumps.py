@@ -1,7 +1,7 @@
 """Functions and classes related to jumps and labels in the bytecode."""
 
 from collections import defaultdict
-from typing import DefaultDict, Dict, List
+from typing import DefaultDict
 
 from .ast import NodeVisitor
 from .markers import JumpMarker, LabelMarker, UnconditionalJumpMarker
@@ -14,8 +14,8 @@ class JumpMarkerCollector(NodeVisitor):
     label markers and the corresponding jump markers in the syntax tree.
     """
 
-    _label_markers_by_names: Dict[str, LabelMarker]
-    _names_to_jump_markers: DefaultDict[str, List[JumpMarker]]
+    _label_markers_by_names: dict[str, LabelMarker]
+    _names_to_jump_markers: DefaultDict[str, list[JumpMarker]]
 
     def __init__(self):
         """Constructor."""
@@ -40,7 +40,7 @@ class JumpMarkerCollector(NodeVisitor):
         return bool(self._label_markers_by_names)
 
     @property
-    def result(self) -> Dict[LabelMarker, List[JumpMarker]]:
+    def result(self) -> dict[LabelMarker, list[JumpMarker]]:
         """Returns a dictionary mapping label marker nodes to the jump markers
         that _target_ the label marker.
         """
@@ -63,10 +63,10 @@ class JumpMarkerResolver(NodeVisitor):
     label nodes.
     """
 
-    _jump_markers_to_label_markers: Dict[JumpMarker, LabelMarker]
+    _jump_markers_to_label_markers: dict[JumpMarker, LabelMarker]
 
     def __init__(
-        self, label_marker_to_jump_markers_map: Dict[LabelMarker, List[JumpMarker]]
+        self, label_marker_to_jump_markers_map: dict[LabelMarker, list[JumpMarker]]
     ):
         """Constructor."""
         super().__init__()

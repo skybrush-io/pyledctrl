@@ -25,9 +25,9 @@ class UnsupportedInputFormatError(RuntimeError):
 
         if message is None:
             if format is not None:
-                message = "Unsupported file format: {0}".format(format)
+                message = f"Unsupported file format: {format}"
             elif filename is not None:
-                message = "Unsupported file format: {0}".format(filename)
+                message = f"Unsupported file format: {filename}"
             else:
                 message = "Unsupported file format"
 
@@ -40,7 +40,7 @@ class InvalidColorError(RuntimeError):
 
     def __init__(self, color: Any, message: Optional[str] = None):
         self.color = color
-        message = message or "Invalid color in input: {0!r}".format(color)
+        message = message or f"Invalid color in input: {color!r}"
         super().__init__(message)
 
 
@@ -49,7 +49,7 @@ class InvalidDurationError(RuntimeError):
 
     def __init__(self, duration: Any, message: Optional[str] = None):
         self.duration = duration
-        message = message or "Invalid duration in input: {0!r}".format(duration)
+        message = message or f"Invalid duration in input: {duration!r}"
         super().__init__(message)
 
 
@@ -58,7 +58,7 @@ class DuplicateLabelError(RuntimeError):
 
     def __init__(self, label, message=None):
         self.label = label
-        message = message or "Duplicate label in input: {0!r}".format(label)
+        message = message or f"Duplicate label in input: {label!r}"
         super().__init__(message)
 
 
@@ -69,7 +69,7 @@ class MarkerNotResolvableError(CompilerError):
 
     def __init__(self, marker, message=None):
         self.marker = marker
-        message = message or "Marker not resolvable; {0!r}".format(marker)
+        message = message or f"Marker not resolvable; {marker!r}"
         super().__init__(message)
 
 
@@ -85,7 +85,7 @@ class InvalidASTFormatError(RuntimeError):
 
     def _get_default_message(self):
         if self.format is None:
-            return "The AST file {0.filename!r} has an unknown format".format(self)
+            return f"The AST file {self.filename!r} has an unknown format"
         else:
             return (
                 "The AST file {0.filename!r} has an unknown format: "
@@ -120,6 +120,6 @@ class BytecodeParserEOFError(BytecodeParserError):
         if self.cls is None:
             return "EOF reached while parsing bytecode"
         else:
-            return "EOF reached while parsing {0} from bytecode".format(
+            return "EOF reached while parsing {} from bytecode".format(
                 getattr(self.cls, "__name__", "unknown class instance")
             )

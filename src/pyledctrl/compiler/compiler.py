@@ -5,7 +5,8 @@ from input files in various formats.
 import os
 
 from pathlib import Path
-from typing import Any, Dict, Optional, Sequence, Tuple, Type, Union
+from typing import Any, Optional, Union
+from collections.abc import Sequence
 
 from .ast import Node
 from .errors import CompilerError, UnsupportedInputFormatError
@@ -33,11 +34,11 @@ class BytecodeCompiler:
     various formats.
     """
 
-    _input_format_to_ast_stage_factory: Dict[
-        InputFormat, Type[RawBytesToASTObjectCompilationStage]
+    _input_format_to_ast_stage_factory: dict[
+        InputFormat, type[RawBytesToASTObjectCompilationStage]
     ]
-    _output_format_to_output_stage_factory: Dict[
-        OutputFormat, Type[ASTObjectToRawBytesCompilationStage]
+    _output_format_to_output_stage_factory: dict[
+        OutputFormat, type[ASTObjectToRawBytesCompilationStage]
     ]
     _optimisation_level: int
 
@@ -90,7 +91,7 @@ class BytecodeCompiler:
         *,
         input_format: Optional[InputFormatLike] = None,
         output_format: Optional[OutputFormatLike] = None,
-    ) -> Tuple[Any]:
+    ) -> tuple[Any]:
         """Runs the compiler.
 
         Parameters:

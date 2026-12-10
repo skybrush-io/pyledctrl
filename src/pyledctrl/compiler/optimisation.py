@@ -2,7 +2,7 @@
 
 from abc import ABC, abstractmethod
 from operator import attrgetter
-from typing import Any, List, Optional, Tuple
+from typing import Any, Optional
 
 from .ast import (
     Command,
@@ -74,7 +74,7 @@ class CompositeASTOptimiser(ASTOptimiser):
     returns if none of the child optimisers can modify the AST any more.
     """
 
-    _optimisers: List[ASTOptimiser]
+    _optimisers: list[ASTOptimiser]
 
     def __init__(self):
         """Constructor."""
@@ -201,7 +201,7 @@ class CommandMerger(ASTOptimiser):
 
         def _handle_set_color_command(
             self, body, index: int
-        ) -> Tuple[Optional[int], Optional[List[SetColorCommand]]]:
+        ) -> tuple[Optional[int], Optional[list[SetColorCommand]]]:
             original_command: SetColorCommand = body[index]
 
             assert isinstance(original_command, SetColorCommand)
@@ -232,7 +232,7 @@ class CommandMerger(ASTOptimiser):
 
         def _handle_fade_to_color_command(
             self, body, index: int
-        ) -> Tuple[Optional[int], Optional[List[Command]]]:
+        ) -> tuple[Optional[int], Optional[list[Command]]]:
             original_command: FadeToColorCommand = body[index]
 
             assert isinstance(original_command, FadeToColorCommand)
@@ -263,7 +263,7 @@ class CommandMerger(ASTOptimiser):
 
         def _handle_sleep_command(
             self, body, index: int
-        ) -> Tuple[Optional[int], Optional[List[SleepCommand]]]:
+        ) -> tuple[Optional[int], Optional[list[SleepCommand]]]:
             original_command: SleepCommand = body[index]
 
             assert isinstance(original_command, SleepCommand)
@@ -335,7 +335,7 @@ class LoopDetector(ASTOptimiser):
             self.max_loop_len = 8
 
         def _identify_loop_iteration_count(
-            self, statements: List[Statement], start_index: int, loop_body_length: int
+            self, statements: list[Statement], start_index: int, loop_body_length: int
         ):
             """Identifies the maximum iteration count of a potential loop
             that starts at the given index and has the given assumed body
