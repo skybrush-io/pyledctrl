@@ -1,11 +1,9 @@
 """Handling of color names and specifications in the compiler."""
 
-from typing import Dict, Tuple
-
 from .errors import InvalidColorError
 
 
-Color = Tuple[int, int, int]
+Color = tuple[int, int, int]
 
 
 def parse_color(string: str) -> Color:
@@ -25,7 +23,7 @@ def parse_color(string: str) -> Color:
         raise InvalidColorError(string) from None
 
 
-known_colors: Dict[str, Color] = {
+known_colors: dict[str, Color] = {
     "black": (0, 0, 0),
     "red": (255, 0, 0),
     "green": (0, 255, 0),

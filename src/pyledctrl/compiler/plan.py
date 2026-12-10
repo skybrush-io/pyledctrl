@@ -7,13 +7,11 @@ from typing import (
     Any,
     Callable,
     DefaultDict,
-    Iterable,
-    List,
     Optional,
-    Tuple,
     TypeVar,
     overload,
 )
+from collections.abc import Iterable
 
 from .stages import CompilationStage, CompilationStageExecutionEnvironment
 
@@ -43,15 +41,15 @@ class Plan:
     to execute. Each step must be an instance of CompilationStage_.
     """
 
-    _steps: List[CompilationStage]
+    _steps: list[CompilationStage]
     """The list of compilation steps to execute."""
 
-    _output_steps: List[CompilationStage]
+    _output_steps: list[CompilationStage]
     """A sub-list of the compilation steps that are marked as ones that produce
     outputs.
     """
 
-    _callbacks: DefaultDict[Tuple[CompilationStage, str], List[Callable[..., None]]]
+    _callbacks: DefaultDict[tuple[CompilationStage, str], list[Callable[..., None]]]
 
     def __init__(self):
         """Constructor."""
@@ -260,9 +258,9 @@ class Plan:
         class_name = step.__class__.__name__
         step_id = getattr(step, "id", None)
         if step_id is not None:
-            return "Executing {0} (id={1})...".format(class_name, step_id)
+            return f"Executing {class_name} (id={step_id})..."
         else:
-            return "Executing {0}...".format(class_name)
+            return f"Executing {class_name}..."
 
     def mark_as_output(self, step: CompilationStage) -> None:
         """Marks the given compilation step as an output step. The results of

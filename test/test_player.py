@@ -1,6 +1,5 @@
 from pathlib import Path
 from random import shuffle, seed
-from typing import Tuple
 
 from pyledctrl.player import Player
 
@@ -32,7 +31,7 @@ def load_test_data():
     return result, ids
 
 
-def almost_same_color(first: Tuple[float, ...], second: Tuple[float, ...]) -> bool:
+def almost_same_color(first: tuple[float, ...], second: tuple[float, ...]) -> bool:
     return len(first) == len(second) and all(
         abs(x - y) <= 1 for x, y in zip(first, second)
     )

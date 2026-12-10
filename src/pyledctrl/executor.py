@@ -4,7 +4,8 @@ from decimal import Decimal, ROUND_DOWN, ROUND_UP
 from itertools import chain, count, groupby
 from numbers import Number
 from operator import attrgetter
-from typing import ClassVar, Iterable, NamedTuple, Optional, TypeVar, Union
+from typing import ClassVar, NamedTuple, Optional, TypeVar, Union
+from collections.abc import Iterable
 
 from .compiler.ast import (
     Duration,
@@ -192,12 +193,11 @@ class Executor:
 
     def _execute(self, node):
         class_name = node.__class__.__name__
-        method = getattr(self, "_execute_{0}".format(class_name), None)
+        method = getattr(self, f"_execute_{class_name}", None)
         if method is None:
-            raise RuntimeError("cannot execute {0}".format(class_name))
+            raise RuntimeError(f"cannot execute {class_name}")
 
-        for state in method(node):
-            yield state
+        yield from method(node)
 
     def _execute_EndCommand(self, node: EndCommand) -> Iterable[ExecutorState]:
         raise StopExecution()
@@ -205,33 +205,29 @@ class Executor:
     def _execute_FadeToBlackCommand(
         self, node: FadeToBlackCommand
     ) -> Iterable[ExecutorState]:
-        for state in self._fade_to(Color.black(), node.duration):
-            yield state
+        yield from self._fade_to(Color.black(), node.duration)
 
     def _execute_FadeToColorCommand(
         self, node: FadeToColorCommand
     ) -> Iterable[ExecutorState]:
-        for state in self._fade_to(
+        yield from self._fade_to(
             Color(
                 red=node.color.red.value,
                 green=node.color.green.value,
                 blue=node.color.blue.value,
             ),
             node.duration,
-        ):
-            yield state
+        )
 
     def _execute_FadeToGrayCommand(
         self, node: FadeToGrayCommand
     ) -> Iterable[ExecutorState]:
-        for state in self._fade_to(Color.gray(node.value.value), node.duration):
-            yield state
+        yield from self._fade_to(Color.gray(node.value.value), node.duration)
 
     def _execute_FadeToWhiteCommand(
         self, node: FadeToWhiteCommand
     ) -> Iterable[ExecutorState]:
-        for state in self._fade_to(Color.white(), node.duration):
-            yield state
+        yield from self._fade_to(Color.white(), node.duration)
 
     def _execute_LoopBlock(self, node: LoopBlock) -> Iterable[ExecutorState]:
         num_iterations = node.iterations.value
@@ -240,8 +236,7 @@ class Executor:
         else:
             iterator = count()
         for _i in iterator:
-            for state in self._execute(node.body):
-                yield state
+            yield from self._execute(node.body)
 
     def _execute_SetBlackCommand(
         self, node: SetBlackCommand
@@ -277,8 +272,7 @@ class Executor:
         self, node: StatementSequence
     ) -> Iterable[ExecutorState]:
         for statement in node.statements:
-            for state in self._execute(statement):
-                yield state
+            yield from self._execute(statement)
 
     def _execute_SleepCommand(self, node: SleepCommand) -> Iterable[ExecutorState]:
         self.state.advance_time_by(node.duration)

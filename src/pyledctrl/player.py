@@ -5,7 +5,8 @@ instant.
 
 from collections import deque
 from math import isfinite
-from typing import Iterator, Optional, Tuple
+from typing import Optional
+from collections.abc import Iterator
 
 from .compiler import compile
 from .compiler.formats import InputFormat, InputFormatLike, OutputFormat
@@ -117,7 +118,7 @@ class Player:
 
         return color
 
-    def iterate(self, fps: int = 25) -> Iterator[Tuple[float, Color]]:
+    def iterate(self, fps: int = 25) -> Iterator[tuple[float, Color]]:
         """Iterates over the light program and produces an iterable of pairs
         consisting of a timestamp (in seconds) and the corresponding RGB color.
 

@@ -42,5 +42,5 @@ url = "https://pypi.fury.io/skybrush/"
 publish-url = "https://pypi.fury.io/skybrush/"
 
 [build-system]
-requires = ["uv_build"]
+requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"

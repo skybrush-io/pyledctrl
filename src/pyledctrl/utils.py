@@ -3,7 +3,8 @@
 import sys
 
 from itertools import tee
-from typing import cast, Callable, Iterable, List, Tuple, TypeVar, overload
+from typing import cast, Callable, Tuple, TypeVar, overload
+from collections.abc import Iterable
 
 
 T = TypeVar("T")
@@ -11,7 +12,7 @@ T2 = TypeVar("T2")
 Tup = TypeVar("Tup", bound="Tuple")
 
 
-def consecutive_pairs(it: Iterable[T]) -> Iterable[Tuple[T, T]]:
+def consecutive_pairs(it: Iterable[T]) -> Iterable[tuple[T, T]]:
     """Given an iterable, returns a generator that generates consecutive
     pairs of items from the iterable.
 
@@ -31,7 +32,7 @@ def ensure_tuple(obj: Tup) -> Tup: ...
 
 
 @overload
-def ensure_tuple(obj: T) -> Tuple[T]: ...
+def ensure_tuple(obj: T) -> tuple[T]: ...
 
 
 def ensure_tuple(obj):
@@ -156,7 +157,7 @@ def to_varuint(value: int) -> bytes:
     elif value < 128:
         return bytes([value])
     else:
-        result: List[int] = []
+        result: list[int] = []
         while True:
             if value < 128:
                 result.append(value)

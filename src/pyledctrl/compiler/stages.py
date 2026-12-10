@@ -3,7 +3,7 @@
 import os
 
 from abc import ABC, abstractmethod, abstractproperty
-from typing import Generic, List, Optional, TypeVar, Union
+from typing import Generic, Optional, TypeVar, Union
 
 from pyledctrl.compiler.optimisation import ASTOptimiser
 
@@ -80,7 +80,7 @@ class FileSourceMixin(ABC):
     """
 
     @abstractproperty
-    def input_files(self) -> List[str]:
+    def input_files(self) -> list[str]:
         """The names of the input files of this compilation stage."""
         raise NotImplementedError
 
@@ -104,7 +104,7 @@ class FileTargetMixin(ABC):
     """
 
     @abstractproperty
-    def output_files(self) -> List[str]:
+    def output_files(self) -> list[str]:
         """The names of the output files of this compilation stage."""
         raise NotImplementedError
 
