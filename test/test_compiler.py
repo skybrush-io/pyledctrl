@@ -11,9 +11,24 @@ from pyledctrl.compiler.plan import Plan
 from pyledctrl.compiler.stages import ConstantOutputStage, DummyStage
 
 
-def read_led_source(path: Path) -> bytes:
-    """Reads a file that Git may have checked out with Windows line endings."""
-    return path.read_bytes().replace(b"\r\n", b"\n")
+def replace_path_suffix(path: Path, *, format: OutputFormat):
+    match format:
+        case OutputFormat.LEDCTRL_BINARY:
+            return path.with_suffix(".bin")
+        case OutputFormat.LEDCTRL_SOURCE:
+            return path.with_suffix(".oled")
+        case OutputFormat.LEDCTRL_JSON:
+            return path.with_suffix(".json")
+
+
+def load_source(path: Path, *, format: OutputFormat):
+    match format:
+        case OutputFormat.LEDCTRL_BINARY:
+            return path.read_bytes()
+        case OutputFormat.LEDCTRL_SOURCE:
+            return path.read_text()
+        case OutputFormat.LEDCTRL_JSON:
+            return json.loads(path.read_text())
 
 
 def load_led_test_data():
@@ -32,14 +47,8 @@ def load_led_test_data():
             if to_skip:
                 result.append(pytest.param(data, format, None, marks=pytest.mark.xfail))
             else:
-                if format is OutputFormat.LEDCTRL_BINARY:
-                    expected = path.with_suffix(".bin").read_bytes()
-                elif format is OutputFormat.LEDCTRL_SOURCE:
-                    expected = read_led_source(path.with_suffix(".oled"))
-                elif format is OutputFormat.LEDCTRL_JSON:
-                    expected = json.loads(path.with_suffix(".json").read_text())
-                else:
-                    expected = None
+                expected_result_path = replace_path_suffix(path, format=format)
+                expected = load_source(expected_result_path, format=format)
                 result.append((data, format, expected))
             ids.append(f"{path.stem} to {format.value}")
 
@@ -54,16 +63,10 @@ class TestCompilationFromLEDFile:
         compiler = BytecodeCompiler(optimisation_level=2)
 
         (tmp_path / "input.led").write_bytes(input)
-        compiler.compile(
-            tmp_path / "input.led", str(tmp_path / "out"), output_format=format
-        )
+        out_path = tmp_path / "out"
+        compiler.compile(tmp_path / "input.led", str(out_path), output_format=format)
 
-        if format is OutputFormat.LEDCTRL_JSON:
-            with (tmp_path / "out").open() as fp:
-                result = json.load(fp)
-        else:
-            result = (tmp_path / "out").read_bytes()
-
+        result = load_source(out_path, format=format)
         if expected is not None:
             assert result == expected
         else:
@@ -87,14 +90,8 @@ def load_ast_test_data():
             if to_skip:
                 result.append(pytest.param(data, format, None, marks=pytest.mark.xfail))
             else:
-                if format is OutputFormat.LEDCTRL_BINARY:
-                    expected = path.with_suffix(".bin").read_bytes()
-                elif format is OutputFormat.LEDCTRL_SOURCE:
-                    expected = read_led_source(path.with_suffix(".oled"))
-                elif format is OutputFormat.LEDCTRL_JSON:
-                    expected = json.loads(path.with_suffix(".json").read_text())
-                else:
-                    expected = None
+                expected_result_path = replace_path_suffix(path, format=format)
+                expected = load_source(expected_result_path, format=format)
                 result.append((data, format, expected))
             ids.append(f"{path.stem} to {format.value}")
 
@@ -108,14 +105,10 @@ class TestCompilationFromASTObject:
     def test_compilation(self, tmp_path: Path, input, format, expected):
         compiler = BytecodeCompiler(optimisation_level=2)
 
-        compiler.compile(input, str(tmp_path / "out"), output_format=format)
+        out_path = tmp_path / "out"
+        compiler.compile(input, out_path, output_format=format)
 
-        if format is OutputFormat.LEDCTRL_JSON:
-            with (tmp_path / "out").open() as fp:
-                result = json.load(fp)
-        else:
-            result = (tmp_path / "out").read_bytes()
-
+        result = load_source(out_path, format=format)
         if expected is not None:
             assert result == expected
         else:
