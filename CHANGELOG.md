@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [main]
+
+### Fixed
+
+- The executor and the player no longer drop the hold at the end of a program.
+
+- `wait_until()` commands now wait until the given time in the executor and in the
+  player. Earlier `wait_until(1)` waited until 50 seconds instead of 1 second.
+
+- Invalid bytes after the `END` command of a bytecode are now ignored.
+
 ## [4.2.0] - 2025-05-26
 
 ### Changed
