@@ -37,19 +37,15 @@ def load_led_test_data():
     result, ids = [], []
 
     for path in data_dir.glob("*.led"):
-        to_skip = path.name.startswith("_")
         data = path.read_bytes()
         for format in (
             OutputFormat.LEDCTRL_BINARY,
             OutputFormat.LEDCTRL_JSON,
             OutputFormat.LEDCTRL_SOURCE,
         ):
-            if to_skip:
-                result.append(pytest.param(data, format, None, marks=pytest.mark.xfail))
-            else:
-                expected_result_path = replace_path_suffix(path, format=format)
-                expected = load_source(expected_result_path, format=format)
-                result.append((data, format, expected))
+            expected_result_path = replace_path_suffix(path, format=format)
+            expected = load_source(expected_result_path, format=format)
+            result.append((data, format, expected))
             ids.append(f"{path.stem} to {format.value}")
 
     return result, ids
@@ -79,7 +75,6 @@ def load_ast_test_data():
     result, ids = [], []
 
     for path in data_dir.glob("*.ast"):
-        to_skip = path.name.startswith("_")
         with path.open("rb") as fp:
             data = pickle.load(fp)
         for format in (
@@ -87,12 +82,9 @@ def load_ast_test_data():
             OutputFormat.LEDCTRL_JSON,
             OutputFormat.LEDCTRL_SOURCE,
         ):
-            if to_skip:
-                result.append(pytest.param(data, format, None, marks=pytest.mark.xfail))
-            else:
-                expected_result_path = replace_path_suffix(path, format=format)
-                expected = load_source(expected_result_path, format=format)
-                result.append((data, format, expected))
+            expected_result_path = replace_path_suffix(path, format=format)
+            expected = load_source(expected_result_path, format=format)
+            result.append((data, format, expected))
             ids.append(f"{path.stem} to {format.value}")
 
     return result, ids
