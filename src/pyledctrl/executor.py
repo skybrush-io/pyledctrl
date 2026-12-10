@@ -178,11 +178,17 @@ class Executor:
         so it is safe to mutate the state object outside the executor; it will
         not affect the executor itself.
         """
+        last_timestamp = self.state.timestamp
         try:
             for state in self._execute(node):
+                last_timestamp = state.timestamp
                 yield state.copy()
         except StopExecution:
             pass
+
+        # The last command may hold its color after the last state
+        if self.state.timestamp > last_timestamp:
+            yield self.state.copy()
 
     def _execute(self, node):
         class_name = node.__class__.__name__
@@ -282,7 +288,7 @@ class Executor:
     def _execute_WaitUntilCommand(
         self, node: WaitUntilCommand
     ) -> Iterable[ExecutorState]:
-        new_timestamp = node.timestamp.value
+        new_timestamp = node.timestamp.value_in_seconds
         self.state.timestamp = max(self.state.timestamp, new_timestamp)
         self.state.is_fade = False
         yield self.state

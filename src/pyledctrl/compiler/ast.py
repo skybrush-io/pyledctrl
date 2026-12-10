@@ -892,13 +892,23 @@ class StatementSequence(Node):
             the constructed object
         """
         result = cls()
+        ended = False
 
         while True:
-            node = _parse_statement_from_bytecode(data)
+            try:
+                node = _parse_statement_from_bytecode(data)
+            except (BytecodeParserError, ValueError):
+                if ended:
+                    # Invalid bytes after the END command are never executed
+                    break
+                raise
+
             if node is None:
                 break
 
             result.append(node)
+            if isinstance(node, EndCommand):
+                ended = True
 
         return result
 
