@@ -11,7 +11,6 @@ from pyledctrl.compiler.ast import (
 from pyledctrl.compiler.errors import BytecodeParserError
 from pyledctrl.parsers.bytecode import BytecodeParser
 
-
 COMMANDS = [
     (EndCommand(), b"\x00", "end()"),
     (NopCommand(), b"\x01", "nop()"),

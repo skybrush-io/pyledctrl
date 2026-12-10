@@ -1,7 +1,6 @@
 """Main application class for PyLedCtrl"""
 
 import sys
-
 from pathlib import Path
 
 from pyledctrl.compiler import BytecodeCompiler

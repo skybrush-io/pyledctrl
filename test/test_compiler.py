@@ -1,9 +1,9 @@
 import json
 import pickle
-import pytest
-
 from functools import partial
 from pathlib import Path
+
+import pytest
 
 from pyledctrl.compiler import BytecodeCompiler
 from pyledctrl.compiler.formats import OutputFormat

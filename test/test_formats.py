@@ -1,7 +1,7 @@
+from pytest import raises
+
 from pyledctrl.compiler.errors import UnsupportedInputFormatError
 from pyledctrl.compiler.formats import InputFormat, OutputFormat
-
-from pytest import raises
 
 
 def test_input_format_from_filename():

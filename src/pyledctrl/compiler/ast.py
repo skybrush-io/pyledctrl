@@ -76,26 +76,25 @@ terminals and therefore are enclosed in quotes)::
     varuint = ? varint-encoded representation of an unsigned integer ?
 """
 
+from collections.abc import Callable, Generator, Iterable, Sequence
 from decimal import Decimal, Inexact, getcontext
 from io import BufferedReader
 from struct import Struct
 from typing import (
+    IO,
     Any,
     ClassVar,
-    IO,
     Generic,
     Optional,
     TypeVar,
     Union,
 )
-from collections.abc import Callable
-from collections.abc import Iterable, Generator, Sequence
 from warnings import warn
 
 from pyledctrl.utils import first, to_varuint
 
 from .colors import Color
-from .errors import BytecodeParserError, BytecodeParserEOFError
+from .errors import BytecodeParserEOFError, BytecodeParserError
 
 
 class CommandCode:

@@ -2,7 +2,6 @@
 
 from .errors import InvalidColorError
 
-
 Color = tuple[int, int, int]
 
 

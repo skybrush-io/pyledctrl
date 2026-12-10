@@ -1,10 +1,10 @@
+import gzip
 from pathlib import Path
-from random import shuffle, seed
+from random import seed, shuffle
+
+import pytest
 
 from pyledctrl.player import Player
-
-import gzip
-import pytest
 
 
 def load_test_data():

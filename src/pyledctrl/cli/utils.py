@@ -1,9 +1,9 @@
 import csv
-
 from typing import IO
 
 from pyledctrl.compiler import BytecodeCompiler
-from pyledctrl.executor import Executor, ExecutorState, unroll as unroll_sequence
+from pyledctrl.executor import Executor, ExecutorState
+from pyledctrl.executor import unroll as unroll_sequence
 
 __all__ = ("execute_and_write_tabular",)
 

@@ -2,7 +2,6 @@ from pyledctrl.compiler.errors import MarkerNotResolvableError
 
 from .ast import JumpCommand, Node
 
-
 __all__ = ("Marker", "LabelMarker", "JumpMarker", "UnconditionalJumpMarker")
 
 

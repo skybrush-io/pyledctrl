@@ -1,13 +1,13 @@
+import gzip
 from io import StringIO
 from pathlib import Path
+
+import pytest
 
 from pyledctrl.cli.utils import execute_and_write_tabular
 from pyledctrl.compiler import ast
 from pyledctrl.executor import Executor
 from pyledctrl.player import Player
-
-import gzip
-import pytest
 
 
 def load_test_data():

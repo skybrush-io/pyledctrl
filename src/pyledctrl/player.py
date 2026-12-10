@@ -4,8 +4,8 @@ instant.
 """
 
 from collections import deque
-from math import isfinite
 from collections.abc import Iterator
+from math import isfinite
 
 from .compiler import compile
 from .compiler.formats import InputFormat, InputFormatLike, OutputFormat

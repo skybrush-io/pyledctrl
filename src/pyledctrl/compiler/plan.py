@@ -1,6 +1,7 @@
 """Compilation plan being used in the bytecode compiler."""
 
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 from contextlib import AbstractContextManager
 from functools import partial
 from typing import (
@@ -9,8 +10,6 @@ from typing import (
     TypeVar,
     overload,
 )
-from collections.abc import Callable
-from collections.abc import Iterable
 
 from .stages import CompilationStage, CompilationStageExecutionEnvironment
 

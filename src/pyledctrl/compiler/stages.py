@@ -1,20 +1,17 @@
 """Compilation stages being used in the bytecode compiler."""
 
 import os
-
 from abc import ABC, abstractmethod, abstractproperty
 from typing import Generic, TypeVar, Union
 
 from pyledctrl.compiler.optimisation import ASTOptimiser
+from pyledctrl.logger import log
+from pyledctrl.parsers.bytecode import BytecodeParser
 
 from .ast import Node
 from .contexts import ExecutionContext
 from .errors import CompilerError
 from .utils import get_timestamp_of
-
-from pyledctrl.logger import log
-from pyledctrl.parsers.bytecode import BytecodeParser
-
 
 S = TypeVar("S")
 T = TypeVar("T")

@@ -1,9 +1,8 @@
 """Utility objects and functions for the compiler."""
 
+from collections.abc import Callable
 from time import time
 from typing import Any, Generic, TypeVar, overload
-from collections.abc import Callable
-
 
 T = TypeVar("T")
 

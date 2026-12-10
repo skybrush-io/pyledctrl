@@ -1,12 +1,9 @@
 """Utility functions for PyLedCtrl."""
 
 import sys
-
+from collections.abc import Callable, Iterable
 from itertools import tee
-from typing import cast, Tuple, TypeVar, overload
-from collections.abc import Callable
-from collections.abc import Iterable
-
+from typing import Tuple, TypeVar, cast, overload
 
 T = TypeVar("T")
 T2 = TypeVar("T2")

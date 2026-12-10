@@ -4,7 +4,7 @@ from io import BufferedReader, BytesIO
 from typing import IO
 
 from pyledctrl.compiler.ast import StatementSequence
-from pyledctrl.compiler.errors import BytecodeParserError, BytecodeParserEOFError
+from pyledctrl.compiler.errors import BytecodeParserEOFError, BytecodeParserError
 
 __all__ = ("BytecodeParser", "BytecodeParserError", "BytecodeParserEOFError")
 

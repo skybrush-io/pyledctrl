@@ -3,10 +3,9 @@ from input files in various formats.
 """
 
 import os
-
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
-from collections.abc import Sequence
 
 from .ast import Node
 from .errors import CompilerError, UnsupportedInputFormatError
