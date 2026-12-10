@@ -11,6 +11,11 @@ from pyledctrl.compiler.plan import Plan
 from pyledctrl.compiler.stages import ConstantOutputStage, DummyStage
 
 
+def read_led_source(path: Path) -> bytes:
+    """Reads a file that Git may have checked out with Windows line endings."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 def load_led_test_data():
     data_dir = Path(__file__).parent / "data" / "compiler"
 
@@ -30,7 +35,7 @@ def load_led_test_data():
                 if format is OutputFormat.LEDCTRL_BINARY:
                     expected = path.with_suffix(".bin").read_bytes()
                 elif format is OutputFormat.LEDCTRL_SOURCE:
-                    expected = path.with_suffix(".oled").read_bytes()
+                    expected = read_led_source(path.with_suffix(".oled"))
                 elif format is OutputFormat.LEDCTRL_JSON:
                     expected = json.loads(path.with_suffix(".json").read_text())
                 else:
@@ -85,7 +90,7 @@ def load_ast_test_data():
                 if format is OutputFormat.LEDCTRL_BINARY:
                     expected = path.with_suffix(".bin").read_bytes()
                 elif format is OutputFormat.LEDCTRL_SOURCE:
-                    expected = path.with_suffix(".oled").read_bytes()
+                    expected = read_led_source(path.with_suffix(".oled"))
                 elif format is OutputFormat.LEDCTRL_JSON:
                     expected = json.loads(path.with_suffix(".json").read_text())
                 else:
