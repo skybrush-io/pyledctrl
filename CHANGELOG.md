@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [main]
 
+### Changed
+
+- Minimum Python version is now 3.10.
+
 ### Fixed
 
 - The executor and the player no longer drop the hold at the end of a program.
